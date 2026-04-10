@@ -114,5 +114,7 @@
   .grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .section { padding: 56px 20px; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
+  .head { margin-bottom: 36px; }
 }

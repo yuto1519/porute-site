@@ -162,9 +162,18 @@
   .row, .reverse { grid-template-columns: 1fr; }
   .reverse .visual { order: 0; }
   .reverse .body   { order: 0; }
+  .visual { min-height: 220px; }
   .body { padding: 40px 28px; }
   .numBg { font-size: 100px; }
   .head { padding: 56px 24px 40px; }
   .headBg { font-size: 64px; }
   .headEn { font-size: 40px; }
+  .titleJa { font-size: 20px; }
+}
+@media (max-width: 480px) {
+  .visual { min-height: 160px; }
+  .body { padding: 32px 20px; }
+  .headEn { font-size: 32px; }
+  .headBg { font-size: 48px; }
+  .titleJa { font-size: 18px; }
 }

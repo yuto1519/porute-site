@@ -5,6 +5,7 @@
   text-align: center;
   padding: 0 72px 56px;
   position: relative;
+  overflow: hidden;
 }
 .headBg {
   font-family: var(--font-en);
@@ -161,7 +162,12 @@
   .strip { grid-template-columns: repeat(2, 1fr); }
   .head { padding: 0 24px 40px; }
   .headBg { font-size: 64px; }
+  .headEn { font-size: 40px; }
+  .section { padding: 56px 0 0; }
 }
 @media (max-width: 480px) {
   .strip { grid-template-columns: 1fr; }
+  .item { min-height: 280px; }
+  .headBg { font-size: 48px; }
+  .headEn { font-size: 32px; }
 }
