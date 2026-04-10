@@ -1,0 +1,81 @@
+.section { padding: 96px 72px; background: #fff; }
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left */
+.left { display: flex; flex-direction: column; gap: 20px; }
+.label { display: flex; align-items: center; gap: 12px; margin-bottom: 0; }
+.labelLine { width: 28px; height: 2px; background: #1d6fd6; }
+.label span {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #1d6fd6;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.titleEn {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0f2a4a;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.titleJp { font-size: 13px; font-weight: 400; color: #64748b; letter-spacing: 2px; }
+.body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2.4;
+  color: #334155;
+}
+.moreBtn {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1d6fd6;
+  border: 1px solid #1d6fd6;
+  padding: 14px 40px;
+  display: inline-block;
+  transition: all 0.2s;
+  align-self: flex-start;
+}
+.moreBtn:hover { background: #1d6fd6; color: #fff; }
+
+/* Right */
+.right {
+  background: #f0f6ff;
+  padding: 48px 40px;
+  border-left: 4px solid #1d6fd6;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.quote {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f2a4a;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+.quoteJp { font-size: 13px; font-weight: 400; color: #334155; letter-spacing: 2px; margin-top: 4px; }
+.sig { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.sigName { font-size: 14px; font-weight: 500; color: #0f2a4a; }
+.sigRole { font-size: 12px; font-weight: 400; color: #64748b; letter-spacing: 1px; }
+
+@media (max-width: 900px) {
+  .section { padding: 72px 24px; }
+  .wrap { grid-template-columns: 1fr; gap: 40px; }
+}

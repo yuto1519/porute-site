@@ -1,0 +1,99 @@
+.footer {
+  background: #061528;
+  padding: 56px 72px 32px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 72px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 28px;
+}
+
+/* Logo area */
+.logoArea { display: flex; flex-direction: column; gap: 16px; }
+.brand {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+}
+.sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 2px;
+  line-height: 2;
+}
+.address {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  line-height: 2;
+  font-style: normal;
+  margin-top: 8px;
+}
+
+/* Links grid */
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.col { display: flex; flex-direction: column; gap: 10px; }
+.colTitle {
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.col a {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.col a:hover { color: #60a5fa; }
+
+/* Bottom */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.copy {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+}
+.sns { display: flex; gap: 14px; }
+.sns a {
+  width: 32px;
+  height: 32px;
+  border: 0.5px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.3);
+  transition: all 0.2s;
+}
+.sns a:hover { border-color: #60a5fa; color: #60a5fa; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .footer { padding: 48px 24px 28px; }
+  .top { grid-template-columns: 1fr; gap: 40px; }
+  .linksGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .linksGrid { grid-template-columns: 1fr; }
+  .bottom { flex-direction: column; gap: 16px; }
+}

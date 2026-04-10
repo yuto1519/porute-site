@@ -1,0 +1,53 @@
+.cta {
+  background: #1d6fd6;
+  padding: 80px 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.left { display: flex; flex-direction: column; gap: 10px; }
+.en {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.jp { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.9); letter-spacing: 2px; }
+
+.right { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+.tel { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.telNum {
+  font-family: var(--font-en);
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.telHours { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.85); }
+.mailBtn {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1d6fd6;
+  background: #fff;
+  padding: 16px 32px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.mailBtn:hover { background: #dce8f7; }
+
+@media (max-width: 768px) {
+  .cta { padding: 56px 24px; flex-direction: column; align-items: flex-start; }
+  .right { flex-direction: column; align-items: flex-start; width: 100%; }
+  .tel { align-items: flex-start; }
+  .mailBtn { width: 100%; text-align: center; }
+}

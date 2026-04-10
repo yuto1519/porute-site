@@ -1,0 +1,28 @@
+.topbar {
+  background: #f0f4f8;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 48px;
+  height: 36px;
+}
+
+.link {
+  font-size: 12px;
+  font-weight: 400;
+  color: #475569;
+  letter-spacing: 0.5px;
+  padding: 0 14px;
+  border-right: 1px solid #e2e8f0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.link:first-child { border-left: 1px solid #e2e8f0; }
+.link:hover { color: #1d6fd6; }
+
+@media (max-width: 768px) {
+  .topbar { display: none; }
+}

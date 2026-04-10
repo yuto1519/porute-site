@@ -1,0 +1,320 @@
+/* =============================================
+   HEADER — PC nav + Mobile hamburger drawer
+============================================= */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 72px;
+}
+
+/* ===== LOGO ===== */
+.logo { line-height: 1; flex-shrink: 0; }
+.brand {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #0f2a4a;
+  display: block;
+}
+.tagline {
+  font-size: 11px;
+  font-weight: 400;
+  color: #64748b;
+  letter-spacing: 2px;
+  display: block;
+  margin-top: 3px;
+}
+
+/* ===== PC MENU ===== */
+.menu {
+  display: flex;
+  list-style: none;
+  height: 72px;
+}
+.menu li {
+  position: relative;
+  height: 100%;
+}
+.menu li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  height: 100%;
+  gap: 3px;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+.menu li a:hover { border-bottom-color: #1d6fd6; }
+.menuEn {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #1e293b;
+  text-transform: uppercase;
+}
+.menuJp {
+  font-size: 11px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+/* ===== PC RIGHT BUTTONS ===== */
+.right { display: flex; gap: 8px; align-items: center; }
+.shopBtn {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1d6fd6;
+  border: 1px solid #1d6fd6;
+  padding: 8px 18px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.shopBtn:hover { background: #1d6fd6; color: #fff; }
+.contactBtn {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #1d6fd6;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.contactBtn:hover { background: #1558b0; }
+
+/* ===== HAMBURGER BUTTON ===== */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  /* ハンバーガーは z-index 高め（ドロワーより前面） */
+  position: relative;
+  z-index: 400;
+}
+.burgerLine {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #0f2a4a;
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transform-origin: center;
+}
+
+/* ×アイコンへ変化 */
+.burgerOpen .burgerLine:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.burgerOpen .burgerLine:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.burgerOpen .burgerLine:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 53, 0.55);
+  z-index: 310;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.overlayOpen {
+  opacity: 1;
+}
+
+/* ===== DRAWER ===== */
+.drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(320px, 85vw);
+  height: 100dvh;
+  background: #fff;
+  z-index: 320;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: -4px 0 32px rgba(0, 0, 0, 0.12);
+}
+.drawerOpen {
+  transform: translateX(0);
+}
+
+/* ドロワー上部 */
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 72px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+.drawerBrand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #0f2a4a;
+  text-transform: uppercase;
+}
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.closeBtn:hover { border-color: #1d6fd6; color: #1d6fd6; }
+
+/* ドロワーリンクリスト */
+.drawerMenu {
+  list-style: none;
+  padding: 8px 0;
+  flex: 1;
+}
+.drawerItem {
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+/* drawerOpen になったら各アイテムをフェードイン */
+.drawerOpen .drawerItem {
+  opacity: 1;
+  transform: translateX(0);
+}
+.drawerLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s;
+}
+.drawerLink:hover { background: #f8fafc; }
+.drawerEn {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #0f2a4a;
+  text-transform: uppercase;
+}
+.drawerJp {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+/* ドロワー下部アクション */
+.drawerFooter {
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+.drawerShop {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1d6fd6;
+  border: 1px solid #1d6fd6;
+  padding: 13px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.drawerShop:hover { background: #1d6fd6; color: #fff; }
+.drawerContact {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #1d6fd6;
+  padding: 14px 20px;
+  text-align: center;
+  transition: background 0.2s;
+}
+.drawerContact:hover { background: #1558b0; }
+.drawerTel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  background: #f8fafc;
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0f2a4a;
+  text-align: center;
+}
+.drawerTel small {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .nav { padding: 0 24px; }
+  .menu  { display: none; }
+  .right { display: none; }
+  .burger  { display: flex; }
+  .overlay { display: block; pointer-events: none; }
+  .overlayOpen { pointer-events: auto; }
+  .drawer  { display: flex; }
+}
+@media (max-width: 640px) {
+  .tagline { display: none; }
+}
